@@ -45,7 +45,16 @@ let STATS_SYMBOLS: Array<String> = [
     "cangjie::binom-pmf", "cangjie::binom-cdf", "cangjie::binom-quantile",
     // 随机数族（6 个）由 rng.cj 注册，同样保持「清单 = 实现」
     "cangjie::rand-uniform", "cangjie::rand-normal", "cangjie::rand-int",
-    "cangjie::rand-permutation", "cangjie::rand-sample", "cangjie::rand-resample"]
+    "cangjie::rand-permutation", "cangjie::rand-sample", "cangjie::rand-resample",
+    // 多元正态抽样（1 个）—— mvnorm.cj
+    "cangjie::rand-mvnorm",
+    // 第二批假设检验与稳健统计量（6 个）—— stat_tests.cj
+    "cangjie::cor-test", "cangjie::chisq-test", "cangjie::wilcox-test",
+    "cangjie::anova", "cangjie::mad", "cangjie::range",
+    // 第三批检验（9 个）—— more_tests.cj / rank_tests.cj / exact_tests.cj / normality.cj
+    "cangjie::var-test", "cangjie::binom-test", "cangjie::prop-test",
+    "cangjie::signed-rank-test", "cangjie::kruskal-test", "cangjie::friedman-test",
+    "cangjie::fisher-test", "cangjie::ks-test", "cangjie::normality-test"]
 
 public func statsDomain(): LispCapability {
     SimpleCapability(
@@ -660,4 +669,16 @@ func registerStats(ctx: CapabilityContext): Unit {
 
     // 随机数族（6 个）：算法在 rng.cj。种子是参数而不是域内状态 —— 见 rng.cj 文件头。
     registerRng(ctx)
+
+    // 多元正态抽样（1 个）—— mvnorm.cj
+    registerMvnorm(ctx)
+
+    // 第二批：相关 / 卡方 / 秩和 / 方差分析，以及 mad / range —— stat_tests.cj
+    registerStatTests(ctx)
+
+    // 第三批：方差比 / 比例 / 秩检验 / 精确检验 / 正态性
+    registerMoreTests(ctx)
+    registerRankTests(ctx)
+    registerExactTests(ctx)
+    registerNormality(ctx)
 }
