@@ -14,7 +14,7 @@
   repository = "https://gitcode.com/ystyle/xisp-sci"
 
 [dependencies]
-  "ystyle::xisp" = "0.9.4"
+  "ystyle::xisp" = "0.9.5"
   "ystyle::xisp_array" = "0.6.1"
   "ystyle::xisp_io" = "0.6.1"
   "ystyle::xisp_stats" = "0.6.1"

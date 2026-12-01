@@ -14,11 +14,11 @@
   repository = "https://gitcode.com/ystyle/xisp-sci"
 
 [dependencies]
-  "ystyle::xisp" = "0.9.4"
+  "ystyle::xisp" = "0.9.5"
   "ystyle::xisp_sci" = "0.6.1"
   # 直接构造 ndarray 注入解释器（Matrix Market 基准用）
   "ystyle::xisp_array" = "0.6.1"
   # 三后端性能对比需要 withBytecodeCompiler / withJit
-  "ystyle::xisp_bc" = "0.9.4"
+  "ystyle::xisp_bc" = "0.9.5"
   "ystyle::xisp_linalg" = "0.6.1"
   "ystyle::xisp_linalg_blas" = "0.6.1"

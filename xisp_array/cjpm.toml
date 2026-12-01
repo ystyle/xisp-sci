@@ -17,4 +17,4 @@
 [dependencies]
   # 开发期用 **path 依赖**指向同工作区的 xisp 源码：改 xisp 不必每次都发版，
   # 等数组模块稳定后再改回中心仓版本号统一发布（path 依赖不能发布，见 README）。
-  "ystyle::xisp" = "0.9.4"
+  "ystyle::xisp" = "0.9.5"
